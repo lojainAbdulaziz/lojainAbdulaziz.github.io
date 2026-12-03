@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lujain Abdulaziz – Data Analyst & Data Engineer</title>
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{
+  --bg:#0f1120;--surface:#181b32;--line:#2a2e50;--text:#eceefb;--muted:#9ba1c9;
+  --extract:#8f9bff;--transform:#ff9fd0;--load:#7eecc8;
+  color-scheme:dark;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.05rem/1.65 "DM Sans","Tajawal",system-ui,sans-serif;
+  padding-bottom:calc(110px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
+h1,h2,h3{font-family:"Bricolage Grotesque","Tajawal","DM Sans",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+section{max-width:960px;margin:0 auto;padding:88px 22px 12px}
+h2{font-size:clamp(1.9rem,5vw,2.8rem);font-weight:800;margin-bottom:10px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 34px}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* hero */
+#home{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:40px}
+.hello{color:var(--muted);margin:0 0 14px}
+h1{font-size:clamp(2.8rem,10vw,6rem);font-weight:800;letter-spacing:-.03em}
+.role{font-size:clamp(1.15rem,3vw,1.6rem);margin:18px 0 0;color:var(--muted);min-height:2em}
+.role b{color:var(--text);font-weight:500}
+.caret{display:inline-block;width:2px;height:1em;background:var(--load);margin-inline-start:3px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* the pipeline: the memorable moment */
+.pipe{direction:ltr;margin:46px 0 0;display:flex;align-items:center;max-width:620px}
+.node{flex:none;width:76px;height:76px;border-radius:22px;background:var(--surface);border:1px solid var(--line);
+  display:grid;place-items:center;font-size:2rem;position:relative;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}
+.node:hover,.node:focus-visible{transform:translateY(-6px) rotate(-3deg);outline:none}
+.node.e{color:var(--extract)}.node.t{color:var(--transform)}.node.l{color:var(--load)}
+.node:hover,.node:focus-visible{border-color:currentColor;box-shadow:0 10px 30px -10px currentColor}
+.node span{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);font-size:.85rem;color:var(--muted);white-space:nowrap}
+.wire{flex:1;height:2px;background:var(--line);position:relative;min-width:20px}
+.wire i{position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--extract);left:0;animation:flow 2.4s linear infinite}
+.wire:nth-of-type(4) i{background:var(--transform)}
+.wire i:nth-child(2){animation-delay:-.8s}.wire i:nth-child(3){animation-delay:-1.6s}
+@keyframes flow{from{left:0;opacity:0}15%{opacity:1}85%{opacity:1}to{left:calc(100% - 8px);opacity:0}}
+.hint{margin:44px 0 0;color:var(--muted);font-size:.95rem}
+.toast{margin-top:36px;min-height:1.7em;color:var(--text)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),rgba(143,155,255,.14),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.ico{font-size:2.1rem;margin-bottom:12px;display:block}
+.card h3{font-size:1.25rem;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}
+.chips li{font-size:.88rem;padding:4px 11px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+
+/* experience: a real sequence */
+.line{position:relative;margin-inline-start:14px;padding-inline-start:30px;border-inline-start:2px dashed var(--line)}
+.step{position:relative;margin-bottom:34px}
+.step::before{content:"";position:absolute;inset-inline-start:-39px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--extract))}
+.when{color:var(--muted);font-size:.92rem}
+.step h3{font-size:1.3rem;margin:2px 0 8px}
+.step p{margin:0 0 6px;color:var(--muted)}
+.step details summary{cursor:pointer;color:var(--text);margin:6px 0;list-style:none}
+.step summary::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;margin-inline-end:9px;border-radius:50%;border:1px solid var(--line);color:var(--c,var(--extract))}
+.step details[open] summary::before{content:"–"}
+.step ul{margin:8px 0 0;padding-inline-start:20px;color:var(--muted)}
+.step li{margin-bottom:5px}
+
+.edu{display:flex;flex-wrap:wrap;gap:28px;align-items:center;padding:28px}
+.ring{position:relative;width:132px;height:132px;flex:none}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font:800 1.9rem/1 "Bricolage Grotesque","Tajawal",sans-serif}
+.ring small{color:var(--muted);font-size:.78rem}
+/* project */
+.proj{display:grid;gap:22px;padding:28px}
+@media(min-width:760px){.proj{grid-template-columns:1.2fr 1fr}}
+.proj h3{font-size:1.7rem;margin-bottom:6px}
+.proj ul{padding-inline-start:20px;margin:12px 0 0;color:var(--muted)}
+.meter{display:grid;gap:14px;align-content:start}
+.meter div{font-size:.95rem}
+.bar{height:8px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--extract),var(--load));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.meter small{color:var(--muted)}
+
+/* certs */
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.badge{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:transform .2s,border-color .2s}
+.badge:hover{transform:translateX(5px);border-color:var(--c)}
+.badge .i{font-size:1.7rem;color:var(--c);flex:none}
+.badge b{display:block;font-weight:500;line-height:1.3}
+.badge small{color:var(--muted)}
+
+/* contact */
+.links{display:flex;flex-wrap:wrap;gap:14px}
+.link{display:flex;align-items:center;gap:12px;padding:16px 22px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;font-weight:500;transition:transform .2s,border-color .2s}
+.link:hover,.link:focus-visible{transform:translateY(-4px);border-color:var(--c);outline:none}
+.link .i{font-size:1.5rem;color:var(--c)}
+footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:70px}
+
+/* icon dock: the navigation */
+nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;
+  display:flex;gap:4px;padding:8px;border-radius:26px;background:rgba(24,27,50,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);max-width:calc(100vw - 20px)}
+nav a,nav button{position:relative;width:52px;height:52px;border-radius:18px;display:grid;place-items:center;font-size:1.55rem;color:var(--muted);text-decoration:none;transition:transform .2s,color .2s,background .2s}
+nav a:hover,nav a:focus-visible,nav button:hover,nav button:focus-visible{transform:translateY(-6px) scale(1.12);color:var(--text);outline:none}
+nav button{background:none;border:0;cursor:pointer;font:inherit;font-size:1.55rem;padding:0;color:var(--load)}
+nav .cv{margin-inline-start:6px;border-inline-start:1px solid var(--line);border-radius:0 18px 18px 0;padding-inline-start:6px;width:58px}
+nav a.on{color:var(--c);background:rgba(255,255,255,.07)}
+nav a em,nav button em{position:absolute;bottom:calc(100% + 8px);font-style:normal;font-size:.8rem;background:var(--surface);border:1px solid var(--line);padding:2px 9px;border-radius:8px;color:var(--text);opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+nav a:hover em,nav a:focus-visible em,nav button:hover em,nav button:focus-visible em{opacity:1}
+@media(max-width:480px){nav a,nav button{width:44px;height:44px;font-size:1.35rem}}
+
+/* language switch + contact buttons + RTL */
+.lang{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:16px;z-index:25;display:flex;align-items:center;gap:8px;
+  padding:9px 15px;border-radius:99px;background:rgba(24,27,50,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--line);color:var(--text);font:500 .95rem "DM Sans","Tajawal",sans-serif;cursor:pointer;transition:transform .2s,border-color .2s}
+.lang:hover{transform:translateY(-2px);border-color:var(--transform)}
+.lang .i{font-size:1.2rem;color:var(--transform)}
+button.link{font:inherit;font-weight:500;color:inherit;cursor:pointer}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{letter-spacing:0}
+[dir=rtl] h1{line-height:1.3}
+[dir=rtl] h2,[dir=rtl] h3{line-height:1.3}
+[dir=rtl] nav .cv{border-radius:18px 0 0 18px}
+[dir=rtl] .badge:hover{transform:translateX(-5px)}
+[dir=rtl] .node:hover,[dir=rtl] .node:focus-visible{transform:translateY(-6px) rotate(3deg)}
+:focus-visible{outline:2px solid var(--extract);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- hand-built icon set -->
+  <symbol id="ic-home" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+  <symbol id="ic-skills" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></symbol>
+  <symbol id="ic-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/></symbol>
+  <symbol id="ic-cv" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M12.5 11v5.5m-2.3-2.2l2.3 2.3 2.3-2.3"/></symbol>
+  <symbol id="ic-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M11 18.5h2"/><path d="M19.5 7.5c1 1 1 3 0 4M21.5 5.5c2 2.3 2 6.2 0 8.5"/></symbol>
+  <symbol id="ic-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 000-6H9a3 3 0 010-6h6.5"/></symbol>
+  <symbol id="ic-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+  <symbol id="ic-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/><path d="M10 9l1.5 1.5L14.5 7"/></symbol>
+  <symbol id="ic-plane" viewBox="0 0 24 24"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13l11-10"/></symbol>
+  <symbol id="ic-extract" viewBox="0 0 24 24"><ellipse cx="9" cy="6" rx="5.5" ry="2.5"/><path d="M3.5 6v6c0 1.4 2.5 2.5 5.5 2.5M3.5 12v5c0 1.4 2.5 2.5 5.5 2.5"/><path d="M14 15h8m-3-3l3 3-3 3"/></symbol>
+  <symbol id="ic-transform" viewBox="0 0 24 24"><path d="M3 7h5l3 10h4"/><path d="M3 17h5l1.5-5"/><path d="M13 7h3"/><path d="M19 4l2 3-2 3M19 14l2 3-2 3"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+  <symbol id="ic-load" viewBox="0 0 24 24"><path d="M3 12h8m-3-3l3 3-3 3"/><ellipse cx="17" cy="6" rx="4.5" ry="2.3"/><path d="M12.5 6v12c0 1.3 2 2.3 4.5 2.3s4.5-1 4.5-2.3V6M12.5 12c0 1.3 2 2.3 4.5 2.3s4.5-1 4.5-2.3"/></symbol>
+  <symbol id="ic-brain" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2.4"/><circle cx="19" cy="7" r="2"/><circle cx="19" cy="17" r="2"/><path d="M7 6.5l3 4M7 17.5l3-4M14.3 11l3-3M14.3 13l3 3"/></symbol>
+  <symbol id="ic-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 01-.6-8.96A6 6 0 0118 10.5 3.8 3.8 0 0117.5 18z"/><path d="M10 14l2 2 3-4"/></symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><rect x="9" y="11" width="6" height="4.5" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 013 0V11"/></symbol>
+  <symbol id="ic-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/><path d="M18.5 6.5l1.5-1.5 1.5 1.5"/></symbol>
+  <symbol id="ic-code" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10l-2.5 2L8 14M16 10l2.5 2-2.5 2M13 9l-2 6"/></symbol>
+  <symbol id="ic-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="ic-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5m0 2.5c0-1.5 1-2.5 2.5-2.5S17 12 17 13.5V16"/></symbol>
+  <symbol id="ic-git" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 8.2v7.6M18 11.2c0 4-6 2.5-11 5"/></symbol>
+  <symbol id="ic-spark" viewBox="0 0 24 24"><path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></symbol>
+</svg>
+
+<button type="button" class="lang" id="lang" aria-label="Switch language"><svg class="i"><use href="#ic-globe"/></svg><span id="langlabel">عربي</span></button>
+
+<nav aria-label="Sections">
+  <a href="#home" style="--c:var(--extract)" aria-label="Home"><svg class="i"><use href="#ic-home"/></svg><em>Home</em></a>
+  <a href="#education" style="--c:var(--transform)" aria-label="Education"><svg class="i"><use href="#ic-cap"/></svg><em>Education</em></a>
+  <a href="#journey" style="--c:var(--load)" aria-label="Journey"><svg class="i"><use href="#ic-route"/></svg><em>Journey</em></a>
+  <a href="#skills" style="--c:var(--extract)" aria-label="Skills"><svg class="i"><use href="#ic-skills"/></svg><em>Skills</em></a>
+  <a href="#project" style="--c:var(--transform)" aria-label="Project"><svg class="i"><use href="#ic-radar"/></svg><em>Project</em></a>
+  <a href="#certs" style="--c:var(--load)" aria-label="Certificates"><svg class="i"><use href="#ic-medal"/></svg><em>Certificates</em></a>
+  <a href="#contact" style="--c:var(--extract)" aria-label="Contact"><svg class="i"><use href="#ic-plane"/></svg><em>Contact</em></a>
+  <button type="button" class="cv cv-dl" id="cvbtn" aria-label="Download my CV"><svg class="i"><use href="#ic-cv"/></svg><em>Download CV</em></button>
+</nav>
+
+<section id="home">
+  <p class="hello">Hi, I’m</p>
+  <h1>Lujain Abdulaziz</h1>
+  <p class="role">I turn raw data into <b id="typed"></b><span class="caret"></span></p>
+
+  <div class="pipe" role="group" aria-label="My data pipeline. Tap a stage.">
+    <button class="node e" data-msg="Extract: I pull data from logs, files and APIs, and keep it clean from the start." data-msg-ar="الاستخراج: أسحب البيانات من السجلات والملفات والـ APIs وأحافظ على نظافتها من البداية." aria-label="Extract" style="border:1px solid var(--line)"><svg class="i"><use href="#ic-extract"/></svg><span>Extract</span></button>
+    <div class="wire"><i></i><i></i><i></i></div>
+    <button class="node t" data-msg="Transform: Dataflow and Airflow jobs that clean, shape and check the data on a schedule." data-msg-ar="التحويل: مهام Dataflow وAirflow تنظّف البيانات وتشكّلها وتفحصها بشكل مجدول." aria-label="Transform" style="border:1px solid var(--line)"><svg class="i"><use href="#ic-transform"/></svg><span>Transform</span></button>
+    <div class="wire"><i></i><i></i><i></i></div>
+    <button class="node l" data-msg="Load: BigQuery tables, models and dashboards that people can actually use." data-msg-ar="التحميل: جداول BigQuery ونماذج ولوحات يقدر الناس يستفيدون منها فعلًا." aria-label="Load" style="border:1px solid var(--line)"><svg class="i"><use href="#ic-load"/></svg><span>Load</span></button>
+  </div>
+  <p class="toast" id="toast" aria-live="polite"></p>
+</section>
+
+<section id="education">
+  <h2 style="margin-bottom:28px">Education</h2>
+  <article class="card edu">
+    <div class="ring" role="img" aria-label="GPA 4.53 out of 5.00">
+      <svg viewBox="0 0 100 100" width="132" height="132"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--line)" stroke-width="7"/>
+      <circle id="gpa" cx="50" cy="50" r="44" fill="none" stroke="var(--load)" stroke-width="7" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)"/></svg>
+      <div><b>4.53</b><small>out of 5.00</small></div>
+    </div>
+    <div>
+      <svg class="i ico" style="color:var(--transform)"><use href="#ic-cap"/></svg>
+      <h3>Bachelor of Information Systems</h3>
+      <p style="margin:0 0 14px;color:var(--muted)">King Abdulaziz University</p>
+      <ul class="chips"><li>Second Class Honors</li><li>GPA 4.53 / 5.00</li><li>Graduated 2026</li></ul>
+    </div>
+  </article>
+</section>
+
+<section id="journey">
+  <h2>My journey</h2>
+  <p class="lead">Tap any role to see what I did there.</p>
+  <div class="line">
+    <div class="step" style="--c:var(--extract)">
+      <span class="when">2026</span><h3>Data Engineering on Google Cloud Bootcamp</h3><p>Tuwaiq Academy</p>
+      <details><summary>What I did</summary><ul>
+        <li>Built and automated end-to-end ETL/ELT pipelines with Dataflow and Cloud Composer (Airflow), keeping data quality and reliability high.</li>
+        <li>Analyzed large datasets in BigQuery and built machine learning models with BigQuery ML.</li>
+        <li>Used IAM to give people least-privilege access to data resources.</li></ul></details>
+    </div>
+    <div class="step" style="--c:var(--transform)">
+      <span class="when">2025</span><h3>Data Analysis and IT Solutions Intern</h3><p>Nexcore Company</p>
+      <details><summary>What I did</summary><ul>
+        <li>Trained machine learning models that flag unusual patterns and behavior in datasets.</li>
+        <li>Analyzed system and application logs to find anomalies and issues worth investigating.</li>
+        <li>Worked with sensitive data under role-based access and applied data masking to protect privacy.</li></ul></details>
+    </div>
+    <div class="step" style="--c:var(--load)">
+      <span class="when">2024 to 2025</span><h3>Technical Support Volunteer</h3><p>King Abdulaziz University Library</p>
+      <details><summary>What I did</summary><ul>
+        <li>Fixed device problems, removed malware and kept software up to date.</li>
+        <li>Reset passwords and sorted out permission issues, following access control best practices.</li></ul></details>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 style="margin-bottom:28px">What I work with</h2>
+  <div class="grid">
+    <article class="card"><svg class="i ico" style="color:var(--extract)"><use href="#ic-extract"/></svg><h3>Data engineering</h3>
+      <ul class="chips"><li>ETL/ELT pipelines</li><li>Apache Airflow</li><li>Data quality</li><li>Reliability</li></ul></article>
+    <article class="card"><svg class="i ico" style="color:var(--transform)"><use href="#ic-chart"/></svg><h3>Data analysis</h3>
+      <ul class="chips"><li>Exploratory analysis</li><li>Anomaly detection</li><li>Log analysis</li><li>Data cleaning</li></ul></article>
+    <article class="card"><svg class="i ico" style="color:var(--load)"><use href="#ic-brain"/></svg><h3>Machine learning</h3>
+      <ul class="chips"><li>BigQuery ML</li><li>NLP: BERT, GPT</li><li>Precision and recall</li><li>False-positive rate</li></ul></article>
+    <article class="card"><svg class="i ico" style="color:var(--extract)"><use href="#ic-code"/></svg><h3>Languages and BI</h3>
+      <ul class="chips"><li>Python</li><li>SQL</li><li>Power BI</li><li>Excel</li></ul></article>
+    <article class="card"><svg class="i ico" style="color:var(--transform)"><use href="#ic-cloud"/></svg><h3>Cloud</h3>
+      <ul class="chips"><li>BigQuery</li><li>Dataflow</li><li>Cloud Composer</li><li>Firebase</li><li>FastAPI</li></ul></article>
+    <article class="card"><svg class="i ico" style="color:var(--load)"><use href="#ic-shield"/></svg><h3>Data governance</h3>
+      <ul class="chips"><li>IAM, least privilege</li><li>Role-based access</li><li>Masking</li><li>Anonymization</li></ul></article>
+  </div>
+</section>
+
+<section id="project">
+  <h2>Flagship project</h2>
+  <p class="lead">My senior project.</p>
+  <article class="card proj">
+    <div>
+      <svg class="i ico" style="color:var(--transform)"><use href="#ic-radar"/></svg>
+      <h3>SAFETALK</h3>
+      <p style="margin:0;color:var(--muted)">An AI platform that detects and evaluates cyber aggression and online harassment in text.</p>
+      <ul>
+        <li>NLP text classification with BERT and GPT models.</li>
+        <li>A human review step that checks model outputs and cuts false positives.</li>
+        <li>FastAPI and Firebase backend with token-based authentication and role-based access.</li>
+        <li>Privacy built in: data anonymization and Firebase Security Rules.</li>
+      </ul>
+      <p style="margin:18px 0 0"><a class="link" style="--c:var(--load);display:inline-flex;padding:11px 18px" href="https://github.com/lojainAbdulaziz" target="_blank" rel="noopener"><svg class="i"><use href="#ic-git"/></svg>See my GitHub</a></p>
+    </div>
+    <div class="meter" aria-label="Models are judged on three measures">
+      <div>How I judged the models</div>
+      <div>Precision<div class="bar"><i data-w="100"></i></div></div>
+      <div>Recall<div class="bar"><i data-w="100"></i></div></div>
+      <div>False-positive rate<div class="bar"><i data-w="100"></i></div></div>
+      <small>The three measures I used to evaluate the models.</small>
+    </div>
+  </article>
+</section>
+
+<section id="certs">
+  <h2>Certificates</h2>
+  <div class="badges">
+    <div class="badge" style="--c:var(--extract)"><svg class="i"><use href="#ic-cloud"/></svg><div><b>Data Engineering on Google Cloud</b><small>Tuwaiq Academy, 2026</small></div></div>
+    <div class="badge" style="--c:var(--transform)"><svg class="i"><use href="#ic-route"/></svg><div><b>IT Project Management</b><small>MCIT, 2026</small></div></div>
+    <div class="badge" style="--c:var(--load)"><svg class="i"><use href="#ic-chart"/></svg><div><b>Preparing Data for Analysis with Excel</b><small>2026</small></div></div>
+    <div class="badge" style="--c:var(--extract)"><svg class="i"><use href="#ic-shield"/></svg><div><b>Introduction to Cybersecurity</b><small>Satr, 2026</small></div></div>
+    <div class="badge" style="--c:var(--transform)"><svg class="i"><use href="#ic-spark"/></svg><div><b>Generative AI for Workplace Productivity</b><small>SDAIA, 2026</small></div></div>
+    <div class="badge" style="--c:var(--load)"><svg class="i"><use href="#ic-code"/></svg><div><b>CTF Bootcamp in Cybersecurity</b><small>2025</small></div></div>
+    <div class="badge" style="--c:var(--extract)"><svg class="i"><use href="#ic-medal"/></svg><div><b>Forward Program</b><small>McKinsey and Company, 2026</small></div></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Let’s talk</h2>
+  <p class="lead">I’m looking for a Data Analyst or Data Engineer role. Say hello.</p>
+  <div class="links">
+    <a class="link" style="--c:var(--extract)" href="mailto:Lujain.Abdulaziz.is@gmail.com"><svg class="i"><use href="#ic-mail"/></svg>Email me</a>
+    <a class="link" style="--c:var(--transform)" href="https://linkedin.com/in/lujainabdulaziz1" target="_blank" rel="noopener"><svg class="i"><use href="#ic-in"/></svg>LinkedIn</a>
+    <a class="link" style="--c:var(--load)" href="https://github.com/lojainAbdulaziz" target="_blank" rel="noopener"><svg class="i"><use href="#ic-git"/></svg>GitHub</a>
+    <button type="button" class="link cv-dl" style="--c:var(--extract)"><svg class="i"><use href="#ic-cv"/></svg>CV</button>
+    <a class="link" style="--c:var(--transform)" href="tel:+966554149160" aria-label="Call"><svg class="i"><use href="#ic-phone"/></svg><bdi dir="ltr">+966 55 414 9160</bdi></a>
+  </div>
+  <footer>Based in Saudi Arabia · Arabic and English</footer>
+</section>
+
+<script>
+// language: translate text nodes in place, flip direction
+var AR={"Home": "الرئيسية", "Education": "التعليم", "Journey": "المسيرة", "Skills": "المهارات", "Project": "المشروع", "Certificates": "الشهادات", "Contact": "التواصل", "Download CV": "تحميل السي في", "Hi, I’m": "مرحبًا، أنا", "Lujain Abdulaziz": "لجين عبدالعزيز", "I turn raw data into": "أحوّل البيانات الخام إلى", "Extract": "استخراج", "Transform": "تحويل", "Load": "تحميل", "out of 5.00": "من 5.00", "Bachelor of Information Systems": "بكالوريوس نظم المعلومات", "King Abdulaziz University": "جامعة الملك عبدالعزيز", "Second Class Honors": "مرتبة الشرف الثانية", "GPA 4.53 / 5.00": "المعدل 4.53 / 5.00", "Graduated 2026": "تخرجت 2026", "My journey": "مسيرتي", "Tap any role to see what I did there.": "اضغط على أي وظيفة وشوف وش سويت فيها.", "Data Engineering on Google Cloud Bootcamp": "معسكر هندسة البيانات على Google Cloud", "Tuwaiq Academy": "أكاديمية طويق", "What I did": "وش سويت", "Built and automated end-to-end ETL/ELT pipelines with Dataflow and Cloud Composer (Airflow), keeping data quality and reliability high.": "بنيت وأتمتّت خطوط ETL/ELT كاملة باستخدام Dataflow وCloud Composer (Airflow) مع الحفاظ على جودة البيانات وموثوقيتها.", "Analyzed large datasets in BigQuery and built machine learning models with BigQuery ML.": "حلّلت بيانات ضخمة في BigQuery وبنيت نماذج تعلم آلي باستخدام BigQuery ML.", "Used IAM to give people least-privilege access to data resources.": "استخدمت IAM لمنح المستخدمين أقل صلاحيات لازمة للوصول إلى موارد البيانات.", "Data Analysis and IT Solutions Intern": "متدرّبة تحليل بيانات وحلول تقنية", "Nexcore Company": "شركة Nexcore", "Trained machine learning models that flag unusual patterns and behavior in datasets.": "درّبت نماذج تعلم آلي تكشف الأنماط والسلوك غير المعتاد في البيانات.", "Analyzed system and application logs to find anomalies and issues worth investigating.": "حلّلت سجلات الأنظمة والتطبيقات لاكتشاف الحالات الشاذة والمشاكل اللي تستاهل التحقيق.", "Worked with sensitive data under role-based access and applied data masking to protect privacy.": "تعاملت مع بيانات حساسة ضمن صلاحيات حسب الدور وطبّقت إخفاء البيانات لحماية الخصوصية.", "2024 to 2025": "2024 إلى 2025", "Technical Support Volunteer": "متطوعة دعم فني", "King Abdulaziz University Library": "مكتبة جامعة الملك عبدالعزيز", "Fixed device problems, removed malware and kept software up to date.": "أصلحت مشاكل الأجهزة وأزلت البرمجيات الخبيثة وحدّثت البرامج.", "Reset passwords and sorted out permission issues, following access control best practices.": "أعدت تعيين كلمات المرور وحللت مشاكل الصلاحيات وفق أفضل ممارسات التحكم بالوصول.", "What I work with": "وش أشتغل عليه", "Data engineering": "هندسة البيانات", "Data quality": "جودة البيانات", "Reliability": "الموثوقية", "Data analysis": "تحليل البيانات", "Exploratory analysis": "التحليل الاستكشافي", "Anomaly detection": "كشف الشذوذ", "Log analysis": "تحليل السجلات", "Data cleaning": "تنظيف البيانات", "Machine learning": "التعلم الآلي", "NLP: BERT, GPT": "معالجة اللغة: BERT, GPT", "Precision and recall": "الدقة والاسترجاع", "False-positive rate": "معدل الإيجابيات الكاذبة", "Languages and BI": "اللغات وذكاء الأعمال", "Cloud": "السحابة", "Data governance": "حوكمة البيانات", "IAM, least privilege": "IAM وأقل صلاحية", "Role-based access": "صلاحيات حسب الدور", "Masking": "إخفاء البيانات", "Anonymization": "إخفاء الهوية", "Flagship project": "المشروع الرئيسي", "My senior project.": "مشروع تخرجي.", "An AI platform that detects and evaluates cyber aggression and online harassment in text.": "منصة ذكاء اصطناعي تكتشف وتقيّم التنمر الإلكتروني والتحرش عبر النصوص.", "NLP text classification with BERT and GPT models.": "تصنيف النصوص باستخدام نماذج BERT وGPT.", "A human review step that checks model outputs and cuts false positives.": "خطوة مراجعة بشرية تتحقق من مخرجات النموذج وتقلل الإيجابيات الكاذبة.", "FastAPI and Firebase backend with token-based authentication and role-based access.": "واجهة خلفية بـ FastAPI وFirebase مع مصادقة بالتوكن وصلاحيات حسب الدور.", "Privacy built in: data anonymization and Firebase Security Rules.": "الخصوصية جزء من التصميم: إخفاء هوية البيانات وقواعد أمان Firebase.", "See my GitHub": "شوف GitHub حقي", "How I judged the models": "كيف قيّمت النماذج", "Precision": "الدقة", "Recall": "الاسترجاع", "The three measures I used to evaluate the models.": "المقاييس الثلاثة اللي استخدمتها لتقييم النماذج.", "Data Engineering on Google Cloud": "هندسة البيانات على Google Cloud", "Tuwaiq Academy, 2026": "أكاديمية طويق، 2026", "IT Project Management": "إدارة مشاريع تقنية المعلومات", "MCIT, 2026": "وزارة الاتصالات وتقنية المعلومات، 2026", "Preparing Data for Analysis with Excel": "تجهيز البيانات للتحليل باستخدام Excel", "Introduction to Cybersecurity": "مقدمة في الأمن السيبراني", "Satr, 2026": "سطر، 2026", "Generative AI for Workplace Productivity": "الذكاء الاصطناعي التوليدي لرفع الإنتاجية في العمل", "SDAIA, 2026": "سدايا، 2026", "CTF Bootcamp in Cybersecurity": "معسكر CTF في الأمن السيبراني", "Forward Program": "برنامج Forward", "McKinsey and Company, 2026": "ماكنزي آند كومباني، 2026", "Let’s talk": "خلنا نتواصل", "I’m looking for a Data Analyst or Data Engineer role. Say hello.": "أبحث عن وظيفة محلل بيانات أو مهندس بيانات. تواصل معي.", "Email me": "راسلني", "CV": "السي في", "Based in Saudi Arabia · Arabic and English": "من السعودية · عربي وإنجليزي"};
+var WORDS={en:["clear insights.","reliable pipelines.","smart models.","safer data."],ar:["رؤى واضحة.","خطوط بيانات موثوقة.","نماذج ذكية.","بيانات أكثر أمانًا."]};
+var lang="en",words=WORDS.en,w=0,c=0,del=false,timer=null,lastNode=null;
+var typedEl=document.getElementById("typed"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function tick(){
+  var t=words[w];c+=del?-1:1;typedEl.textContent=t.slice(0,c);
+  var d=del?35:75;
+  if(!del&&c===t.length){del=true;d=1400}
+  else if(del&&c===0){del=false;w=(w+1)%words.length;d=300}
+  timer=setTimeout(tick,d);
+}
+function restartTyping(){
+  clearTimeout(timer);w=0;c=0;del=false;words=WORDS[lang];
+  if(reduce){typedEl.textContent=words[0]}else{typedEl.textContent="";tick()}
+}
+var texts=[],tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(tw.nextNode()){
+  var n=tw.currentNode,p=n.parentNode.nodeName;
+  if(p==="SCRIPT"||p==="STYLE")continue;
+  var m=n.nodeValue.match(/^(\s*)([\s\S]*?)(\s*)$/);
+  if(m[2]&&AR[m[2]])texts.push({n:n,lead:m[1],en:m[2],trail:m[3]});
+}
+function setLang(l){
+  lang=l;var rtl=l==="ar";
+  document.documentElement.lang=l;document.documentElement.dir=rtl?"rtl":"ltr";
+  texts.forEach(function(t){t.n.nodeValue=t.lead+(rtl?AR[t.en]:t.en)+t.trail});
+  document.getElementById("langlabel").textContent=rtl?"English":"عربي";
+  document.title=rtl?"لجين عبدالعزيز – محللة ومهندسة بيانات":"Lujain Abdulaziz – Data Analyst & Data Engineer";
+  document.querySelectorAll("nav a").forEach(function(a){a.setAttribute("aria-label",a.querySelector("em").textContent)});
+  document.getElementById("cvbtn").setAttribute("aria-label",rtl?"تحميل السي في":"Download my CV");
+  document.getElementById("lang").setAttribute("aria-label",rtl?"Switch to English":"التحويل للعربية");
+  if(lastNode)toast.textContent=rtl?lastNode.dataset.msgAr:lastNode.dataset.msg;
+  restartTyping();
+  try{localStorage.setItem("lang",l)}catch(e){}
+}
+document.getElementById("lang").addEventListener("click",function(){setLang(lang==="en"?"ar":"en")});
+// CV download (embedded PDF)
+var CV="JVBERi0xLjYKJc684b+mCgoxIDAgb2JqCjw8CiAgL0YxIDIgMCBSCiAgL0YyIDMgMCBSCj4+CmVuZG9iagoKMiAwIG9iago8PAogIC9CYXNlRm9udCAvSGVsdmV0aWNhCiAgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcKICAvTmFtZSAvRjEKICAvU3VidHlwZSAvVHlwZTEKICAvVHlwZSAvRm9udAo+PgplbmRvYmoKCjMgMCBvYmoKPDwKICAvQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkCiAgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcKICAvTmFtZSAvRjIKICAvU3VidHlwZSAvVHlwZTEKICAvVHlwZSAvRm9udAo+PgplbmRvYmoKCjQgMCBvYmoKPDwKICAvQSA8PAogICAgL1MgL1VSSQogICAgL1R5cGUgL0FjdGlvbgogICAgL1VSSSAodGVsOis5NjY1NTQxNDkxNjApCiAgPj4KICAvQm9yZGVyIFsgMCAwIDAgXSAKICAvUmVjdCBbIDUxLjM1NDMgNzUzLjE0OSAxMjIuNTQ2IDc2My43MDkgXSAKICAvU3VidHlwZSAvTGluawogIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKCjUgMCBvYmoKPDwKICAvQSA8PAogICAgL1MgL1VSSQogICAgL1R5cGUgL0FjdGlvbgogICAgL1VSSSAobWFpbHRvOkx1amFpbi5BYmR1bGF6aXouaXNAZ21haWwuY29tKQogID4+CiAgL0JvcmRlciBbIDAgMCAwIF0gCiAgL1JlY3QgWyAxMzUuNDEyIDc1My4xNDkgMjU3LjMxIDc2My43MDkgXSAKICAvU3VidHlwZSAvTGluawogIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKCjYgMCBvYmoKPDwKICAvQSA8PAogICAgL1MgL1VSSQogICAgL1R5cGUgL0FjdGlvbgogICAgL1VSSSAoaHR0cHM6Ly93d3cubGlua2VkaW4uY29tL2luL2x1amFpbmFiZHVsYXppejEpCiAgPj4KICAvQm9yZGVyIFsgMCAwIDAgXSAKICAvUmVjdCBbIDI3MC4xNzUgNzUzLjE0OSAzOTMuNDE5IDc2My43MDkgXSAKICAvU3VidHlwZSAvTGluawogIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKCjcgMCBvYmoKPDwKICAvQW5ub3RzIFsgNCAwIFIgNSAwIFIgNiAwIFIgXSAKICAvQ29udGVudHMgMTEgMCBSCiAgL01lZGlhQm94IFsgMCAwIDU5NS4yNzYgODQxLjg5IF0gCiAgL1BhcmVudCAxMCAwIFIKICAvUmVzb3VyY2VzIDw8CiAgICAvRm9udCAxIDAgUgogICAgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0gCiAgPj4KICAvUm90YXRlIDAKICAvVHJhbnMgPDwKICA+PgogIC9UeXBlIC9QYWdlCj4+CmVuZG9iagoKOCAwIG9iago8PAogIC9QYWdlTW9kZSAvVXNlTm9uZQogIC9QYWdlcyAxMCAwIFIKICAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKCjkgMCBvYmoKPDwKICAvQXV0aG9yIChMdWphaW4gQWJkdWxheml6KQogIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjExMDUwOTAwMTQrMDMnMDAnKQogIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpCiAgL0tleXdvcmRzIDw+CiAgL01vZERhdGUgKEQ6MjAyNjExMDUwOTAwMTQrMDMnMDAnKQogIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpCiAgL1N1YmplY3QgKFwodW5zcGVjaWZpZWRcKSkKICAvVGl0bGUgKEx1amFpbiBBYmR1bGF6aXogLSBEYXRhIENWKQogIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKCjEwIDAgb2JqCjw8CiAgL0NvdW50IDEKICAvS2lkcyBbIDcgMCBSIF0gCiAgL1R5cGUgL1BhZ2VzCj4+CmVuZG9iagoKMTEgMCBvYmoKPDwKICAvRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gCiAgL0xlbmd0aCAzMzE5Cj4+CnN0cmVhbQpHYiEjXj5CXnVHJnE5U1lXJGBcNTAoKmheMD5LYictOSs/c2BycF9eRWZPS3BbZ1xdMk0rREEkRW90RjJPbnFCWF5dcDpwT0UyJlROVF9qP1dsbklEbyJZREY0U3MlUCNJb1dMaDVwbydLKG9xal5eMiwpNVZLa0hISm9TaDZkUDs/XyJYUFVFaDApXkMtalxqcGoxby9KYWBEL0U0ZDw4Z0ZbQUBkZ11NNU9PSyxXKHFgSiImK0xYcmgnLCtVJlY3JDZYJFFGYVZBcVhcMWg2O0JyVmQyQ0ltRW9qLFBnck1rRkwlclckWnBzS1ArWS5wTDQ6ZERETVBdRTRlKyJfQnE2a2o+TDNDYT0xQi1gdTc9I0ElIzhSXmwjbCYxXUlKYDVPQG5oamIxXUJlRkcsdEZ0WCxgSzUuQFBlOCJYN0pqViYtZ29xWklrPHEhL2pHJERrJSRDTFJfPiZUYW5sZWNyXFpLPXArIUFVYEpsXTlnIXUwZlEvTSpKLFFHQmt0UToyImM/Kj45Imo0Y2ZWIkBgWFI2TSdxcCdMPFImaSElTCQsLkJyZHM3dFMxUmk+LnAhQkVBUVZgSjdBV2RkZSxRbmckJG9ESGVYa2pdUkpOOkpWSVY7KT8kOCw1NVkyOEgkaWhRKTxpRUwnTWQ4M0VVQCEsTShWTlBkcyg3P0JPKGdkc1dbcjtSP2tobiRwS0ZGVyRhTzhKW0QzV2c2IUlXc0JdclYkalRPOyJfJ0JZaS9PIzlUU0c0bkZDZyJFITRROzpHZyVnPSlZRjgkMFJgZiEiZlZUJyFGLyUsMFdhOiZBdV4lInFBO2hrW05wW2JbX0ErTTVmXEloWnBgMiYuK04vI0M/bV8sVEROX2paKiJqOXQnSl5wKWUrNj5oKiE4QVUpYV5MRWU3Q1ZiUkw+N2FANDpDJ1dMYiM4KkRTY1szRTBWXD9MYDo5aUQmKVFzYDBlRE8/MFpvNFJfO1UiWDtiIUcnNyRiXUIlMms0IzQ+aSFEPnFvW2w3SEQmalEwLm5bMCtHXWRbSTZRcl9mQUFQPEl1Kj4nUGplKzxeOFwjZC05X1BhSF1udDxxOTFwLFlUYzUoWyFjRzssMldSL0BnME87U2osMTsqQ3RvJTxob2RRL1A/XSJGJE0/RClGMTtRbWQuI2A+bDNhWSpQZl5AOSVsXikubGpPKU81UVJlcF1AaDktUUFTT0FWVVJiW1QvbGdkLz5XTmcyVTQtVS5jLyc/aEFWJnJlP1AoLkpJJTtTK3Qlby9ZQGAyXz8tYT5aNzVOOU5DdDE/OGdka01YIjc5QWxuOTJzMVIwRHF0SF1tJktOajVQUFwsZVFFTGdmW0BPbCVqKlZxLEhiITBrWyQ/RWtoc0szUyo1O2ROLWtHcEpGS2BCPCQhMCZGUjFVYmtMZSQrWkhwP2MzaGkmalxPVzhpNUZAaTomSEY6LyQ5RzUwP2tWQjRSciRvNDxDK25GbWdOVUw/VGxPTjs2aEFTVG10YDYrY1UiL2MrYEpUImk8bStELl0kS2pJVEBvaEgqN2hUOyhbVTwqVjA8b2RnVCQvcU0vKE1WWXNNZD9CVSRMQXJOYkMhPmF0Lmw0TyQ/Y0knPElvcTZZXTJzZU1zOllnSjxJIyYrS3JjcjYrJCdBPDRVZG1DOWJCOzAvUkFocWhbJEAiOjEvJzkyQ25daTNjWityR1tJaVc2YF1MdEZiLktQXm8yNVxpL2BbXzNEVyJoSjFTVjgjclYjM01aUzQhQFs7OUFycy1zPUBcOmJIJidNa1wnRD05KV5MbFAtbjAxIjI9O1U8T3I3MGlZQTYpXTM5MEhtXDpFYEw1IjVjNy8tbXRpQkpfNW1ZPjBzKiUzcUA0ZlNodV9BI2tWQGJjRi9TRm1rVz5uRithLXJKcl11WWs/TyNvamReTTU9TkVlPHVkcE5GbD0jW2ZpZ2pmcFFmVTEtWStYNTk7QFs8OTsyaj5TXWIkbUBUJCJnNz5cIVNVYjRWV2NnXGcvdUhSUVVOPSUiPGNuNm1pTUxFIVxLJVFkSyRcSVFNajknbDFWW286UStPbk8rWVhvR19hPicuSy9qZUJuKVkmRz9NRFc5RkdfIVs7OVVRUztyUFMocklDcWxSaVAqSykjLG86Izo9ajNTNiYxNiU6TDtGcjM7JlMiPSdHRD51KmQ1QSVgZHRbWi8oJk5Dc1ktbWMuYSInTl0wOStGMiU3PF5SUGBbRC9eZHAvIkk9aTgrVHAkYGlYWzxlLmlhZ1NpXTo9ZXNWMjkmOjI1Zj82P1RuX0pXVVBlIT9qQFAhLyoxVlBlNDIhLmgzbVtRKzZlZXFnLlVOb2YwPHRMaFlZWCcyc1UtJEZhR2RqVXNTZGA2N2xOa1VuQUk4TltDPHVRTT9SZUQmKEFVNktlUXUoTCs6NlMzOjxXJ2ZsWHJhYT88JzNVXF5ITHFIb249QiEhO2NTJGtgby1Cbi5aZydbR2lrdF02RiNWJjhZWWNjIVtXbiE1VlgrMGtPb2pWLFsyLkFJUnIuOl1kaF9jRjJGc15oSCdWbW5JWE8ibW1qK0tYWC9vJ15ZTURnMUgzOyR1OjlJYWEhQS9qRkJeW1JxXV9aKDo3Jl1qTDw0LDA8LikxdTxgPyVrNDxRU0gwLGkuNU5hajZYImNDQWBWVDBeXD4zcHNPJ1tURzRVW1gxaDhgZlY1SVA6ajZDQF8qPjNLaExbcjdAPyg4Z0tcR25mW2ldaDZtYFNBTl5PPVY1LnMmQ0hFRnJsSzxuRV1fJ1NfYChebFdJIywlWDgyM0U4OmhMNlsrJmc8LCk/SGlIJ0ovYzNkaTRAMT4lZyknOVghT1lAKT5BUm9aPi5tZEFTbDIrUV9vRk9xUkQtOUIuQ2UtKDBJJik8VkVnNjE7Y2E3VV44R1xFJmwoWnJIPEdiSlk8TEtiLWlWZm9PV1ZDUCNuPFJkOz9TMCVUYSxlLHJuXyJXSmk2ZWpELjQ6M01DZ2xQYnFDVkw+cmhcVHBqPCItWHBdYV8kal8pKERYSSEtZlxucStNIilyTVA+b2kncWYqRF5NYSpYODdBUzMoNCFUNSopdDEqR0IuP29vVjkwaVtEakpbRUFQQFtFT0pzVFdTcTM5QVIoXXJkYyckTiFNKWI0cy4+RTFuc2c5JWJ1dUElaHVUTVcySWJ0NldnQDRxKzhUVWwlN1dfbFtOcFM0Ji4scC9eWUhkSVs/NEhdUThCYlhWOHQhQlcwbjMvZ3QuJzpBa3VNQU9DVHUwUXMnIz5vcVshcWEtOkBLUkUnPFVEVkBXbyVjJi9mR2FjN1hhTEVrWUokTGotTGhNRE4vP2kjSjZEZ2RAalRdUHVTQipdalZUVyRGZG1xNkFHZD9xanImblorLU8jLC87J29XLTcrNVdgUV1LS2JMT0koZnJQcjUnNSUnPy4sUFBpcnFHPWRmTUxULTMua0E8bjZKXS5tZ1BcLkdoc3JiU2whTjNFLFk9XUFSTGZkcmt1PGlESj8uZmw+aDIhTUFLUHA0WWBEXltoMyM1ZDkoPC1Yb0UhPk48UD8jTlU2X2JCbUwrWVs9TmZHT11kRFZuLFxHYiYrJW9wPmQmIUlXbSM+Sz9kTj0zYDhOS1JnQTwvZERlYFlncjYiOTNeWU8wL1IuXyteSG0mOSNZPUNTLGhLXi9eaUc4KXNdNSJaUytEb2ZNXEZZJj9VUEFzTlprI2E3ZSF0VClOKll0Rz40N2NSPTFDbz84RT5cbF9APnRcZC1UOkZNVS9QIjJAJGtNSGJYJUM8LHU9IzBjNktgSS0iXHRrMmcwNjo3JkNjZzAlM0NcLHBZdGY4dS5LaiY/JlduVC5gZkoyZVJgKzA7YyMqKT45ITM0MmpWKl9RZlxSZlQzRTc2P3BWcjFIZE9aOV09LDBdSWh1SCxpJUdMNmdpV29jLDczVi1va1UySEBWU1lPXEtKNk0xWScyTlhbaGloMzFNTj4hQylyL2MoXXQxcFFEZUkrPkNBJk5nT2AoUzE5Jjc7aW43RHU5P0FVXVZHQEVvIUA1ZERGWFdYPFNRU2kjT2c2SG1aQyxNaDJhOCQnckRETlhiP11NTHM+XnEtL1khRXRjJUVMQ2czLzluJzUocj41bjQiJCtza0JlZTY1WTFvIzwkPm1PcS90Z2QyI0ZeIihhdEdROCpJUVVVV1okVU1tZWVjMDUhWzl1XzM2RCgyXEBYZFdxTWVAVlErYE9YNFw+KkduPy1GR1oqJ1UmNUxIP088b0hRaG5qJkVpQEdnQExjS1VZb1ElKHFxYkZuSSUkVy1qW04iLCwtWjUxOyFqXis2R0pSP2UuWENvLWdNMWdcajpkaVlfLmtJaV1QcmVpMnApamkyajksQm9Ob2FWQy9nai8/JkNLY1RuZVIrITxRS2tiNX4+CmVuZHN0cmVhbQplbmRvYmoKCnhyZWYKMCAxMgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTcgMDAwMDAgbiAKMDAwMDAwMDA2MyAwMDAwMCBuIAowMDAwMDAwMTgxIDAwMDAwIG4gCjAwMDAwMDAzMDQgMDAwMDAgbiAKMDAwMDAwMDQ5NiAwMDAwMCBuIAowMDAwMDAwNzA2IDAwMDAwIG4gCjAwMDAwMDA5MjUgMDAwMDAgbiAKMDAwMDAwMTE4NSAwMDAwMCBuIAowMDAwMDAxMjYxIDAwMDAwIG4gCjAwMDAwMDE1NzMgMDAwMDAgbiAKMDAwMDAwMTY0MSAwMDAwMCBuIAoKdHJhaWxlcgo8PAogIC9TaXplIDEyCiAgL1Jvb3QgOCAwIFIKICAvSW5mbyA5IDAgUgogIC9JRCBbIDxFOEQ3OTVCNUIzMTlDQTYxQ0EwOTc1RTU1RDc0RkQ3OD4gPEU4RDc5NUI1QjMxOUNBNjFDQTA5NzVFNTVENzRGRDc4PiBdIAo+PgpzdGFydHhyZWYKNTA1OQolJUVPRgo=";
+var dl=null;
+if(window.claude&&claude.use){claude.use("downloads").then(function(x){dl=x}).catch(function(){})}
+document.querySelectorAll(".cv-dl").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var bin=atob(CV),u=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    var blob=new Blob([u],{type:"application/pdf"}),name="Lujain_Abdulaziz_CV.pdf";
+    if(dl){dl.save({filename:name,data:blob}).catch(function(){});return}
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},3000);
+  });
+});
+// pipeline stages
+var toast=document.getElementById("toast");
+document.querySelectorAll(".node").forEach(function(n){
+  n.addEventListener("click",function(){lastNode=n;toast.textContent=lang==="ar"?n.dataset.msgAr:n.dataset.msg});
+});
+// card spotlight
+document.querySelectorAll(".card").forEach(function(c){
+  c.addEventListener("pointermove",function(e){
+    var r=c.getBoundingClientRect();
+    c.style.setProperty("--x",(e.clientX-r.left)+"px");
+    c.style.setProperty("--y",(e.clientY-r.top)+"px");
+  });
+});
+// active dock icon + bars fill when project is seen
+var links=document.querySelectorAll("nav a");
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)});
+      if(e.target.id==="education"){document.getElementById("gpa").style.strokeDashoffset="26"}
+      if(e.target.id==="project"){
+        document.querySelectorAll(".bar i").forEach(function(b){b.style.width=b.dataset.w+"%"});
+      }
+    }
+  });
+},{rootMargin:"-45% 0px -45% 0px"});
+document.querySelectorAll("section").forEach(function(s){io.observe(s)});
+var saved=null;try{saved=localStorage.getItem("lang")}catch(e){}
+if(saved==="ar"){setLang("ar")}else{restartTyping()}
+</script>
+</body>
+</html>
